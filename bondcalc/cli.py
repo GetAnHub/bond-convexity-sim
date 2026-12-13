@@ -1,163 +1,118 @@
+"""Command line: python -m bondcalc analyze <bond name> [options]."""
+
 from __future__ import annotations
 
 import argparse
 import json
 import sys
-from datetime import datetime
 from pathlib import Path
-from typing import Dict, Tuple
 
-from .analytics import calculate_ytm_from_bond_data, compute_periods
-from .models import AnalysisRequest, AnalysisResult, Bond
-from .plotting import plot_price_yield_curve, plot_price_yield_derivative
+from .analysis import analyse
+from .bond import Bond, parse_date
 
-DATE_FORMAT = "%d/%m/%Y"
+DEFAULT_BONDS = Path(__file__).resolve().parent.parent / "data" / "bonds.json"
 
 
-def _parse_date(date_str: str):
-    return datetime.strptime(date_str, DATE_FORMAT).date()
-
-
-def load_bonds(path: Path) -> Dict[str, Bond]:
+def load_presets(path: Path) -> dict[str, dict]:
+    """Read bond presets from JSON or YAML, keyed by bond name."""
     if not path.exists():
-        raise FileNotFoundError(f"Bond definition file not found: {path}")
-    data = None
-    with path.open() as fh:
+        raise FileNotFoundError(f"Bond file not found: {path}")
+    with path.open(encoding="utf-8") as fh:
         if path.suffix.lower() in {".yaml", ".yml"}:
             try:
                 import yaml
             except ImportError as exc:
                 raise RuntimeError("PyYAML is required to read YAML bond files") from exc
-            data = yaml.safe_load(fh)
-        else:
-            data = json.load(fh)
-    bonds = {}
-    for name, cfg in (data or {}).items():
-        bonds[name] = Bond(
-            name=name,
-            par_value=float(cfg["par_value"]),
-            coupon_rate=float(cfg["coupon_rate"]),
-            coupon_frequency=int(cfg.get("coupon_frequency", 1)),
-            issue_date=_parse_date(cfg["issue_date"]),
-            maturity_date=_parse_date(cfg["maturity_date"]),
-        )
-    return bonds
+            return yaml.safe_load(fh) or {}
+        return json.load(fh)
 
 
-def analyze_bond(bond: Bond, request: AnalysisRequest) -> AnalysisResult | None:
-    result = calculate_ytm_from_bond_data(
-        request.price,
-        bond.par_value,
-        bond.coupon_rate,
-        bond.maturity_date.strftime(DATE_FORMAT),
-        request.purchase_date.strftime(DATE_FORMAT),
-        bond.coupon_frequency,
-    )
-    if result is None:
-        return None
-    curve = None
-    if request.min_price is not None and request.max_price is not None:
-        from .plotting import generate_price_yield_curve
-
-        periods = compute_periods(bond.maturity_date, request.purchase_date, bond.coupon_frequency)
-        curve = generate_price_yield_curve(
-            bond.par_value,
-            bond.coupon_rate,
-            periods,
-            bond.coupon_frequency,
-            request.min_price,
-            request.max_price,
-            request.num_points,
-        )
-    return AnalysisResult(
-        ytm=result["ytm"],
-        accrued_interest=result["accrued_interest"],
-        modified_duration=result["modified_duration"],
-        curve=curve,
+def bond_from_preset(name: str, cfg: dict) -> Bond:
+    return Bond(
+        coupon_rate=float(cfg["coupon_rate"]),
+        frequency=int(cfg.get("frequency", 1)),
+        maturity=parse_date(cfg["maturity"]),
+        name=name,
     )
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="bondcalc", description="Bond analytics CLI")
-    subparsers = parser.add_subparsers(dest="command", required=True)
-
-    analyze = subparsers.add_parser("analyze", help="Analyze a bond by name")
-    analyze.add_argument("bond_name", help="Name of the bond to analyze")
-    analyze.add_argument("--bonds", default="bonds.yaml", help="Path to YAML/JSON bond definitions")
-    analyze.add_argument("--price", required=True, type=float, help="Clean price of the bond")
-    analyze.add_argument("--purchase-date", required=True, help="Purchase date (DD/MM/YYYY)")
-    analyze.add_argument("--min-price", type=float, help="Minimum price for price-yield curve")
-    analyze.add_argument("--max-price", type=float, help="Maximum price for price-yield curve")
-    analyze.add_argument("--num-points", type=int, default=100, help="Number of price points for plotting")
-    analyze.add_argument("--plot", action="store_true", help="Display the price-yield curve")
-    analyze.add_argument("--save-plot", type=Path, help="Save plot to file")
-    analyze.add_argument("--plot-derivative", action="store_true", help="Display the first derivative of the price-yield curve")
-    analyze.add_argument("--save-derivative", type=Path, help="Save derivative plot to file")
+    parser = argparse.ArgumentParser(prog="bondcalc", description="Bond yield, duration and convexity (par 100).")
+    sub = parser.add_subparsers(dest="command", required=True)
+    an = sub.add_parser("analyze", help="Analyse a bond from the presets file")
+    an.add_argument("bond_name")
+    an.add_argument("--bonds", type=Path, default=DEFAULT_BONDS, help="JSON or YAML presets file")
+    an.add_argument("--price", type=float, help="Clean price, %% of par (default: preset)")
+    an.add_argument("--settlement", help="Settlement date, YYYY-MM-DD or DD/MM/YYYY (default: preset)")
+    an.add_argument("--plot", action="store_true", help="Show the price-yield chart (needs matplotlib)")
+    an.add_argument("--save-plot", type=Path, help="Save the price-yield chart to this file")
     return parser
 
 
-def _print_result(bond: Bond, result: AnalysisResult):
-    print(f"Bond: {bond.name}")
-    print(f"YTM: {result.ytm:.4f}%")
-    print(f"Accrued Interest: {result.accrued_interest:.4f}")
-    print(f"Modified Duration: {result.modified_duration:.4f} years")
+def _print(result: dict) -> None:
+    b, f = result["bond"], result["figures"]
+    print(f"{b['name']}  {b['coupon_rate']}%  x{b['frequency']}/yr  maturity {b['maturity']}  settlement {b['settlement']}")
+    print(f"  Yield to maturity   {f['yield_pct']:9.4f} %")
+    print(f"  Clean price         {f['clean']:9.4f}")
+    print(f"  Accrued interest    {f['accrued']:9.4f}")
+    print(f"  Dirty price         {f['dirty']:9.4f}")
+    print(f"  Modified duration   {f['modified']:9.4f} yrs")
+    print(f"  Convexity           {f['convexity']:9.4f}")
+    print(f"  DV01 (per 100)      {f['dv01']:9.4f}")
+    print()
+    print(f"  {'shock':>7} {'yield':>8} {'price':>9} {'change':>8} {'dur only':>9} {'+convex':>9}")
+    for s in result["scenarios"]:
+        print(
+            f"  {s['shock_bp']:+5d}bp {s['yield']:7.3f}% {s['clean']:9.3f} {s['change_pct']:+7.2f}%"
+            f" {s['change_duration_pct']:+8.2f}% {s['change_convexity_pct']:+8.2f}%"
+        )
 
 
-def main(argv: Tuple[str, ...] | None = None):
+def _plot(result: dict, show: bool, save: Path | None) -> None:
+    try:
+        import matplotlib.pyplot as plt
+    except ImportError as exc:
+        raise RuntimeError("matplotlib is required for plotting") from exc
+    c = result["curve"]
+    x = [p["yield"] for p in c]
+    fig, ax = plt.subplots(figsize=(9, 5))
+    ax.plot(x, [p["clean"] for p in c], color="#1b2433", lw=2, label="Price")
+    ax.plot(x, [p["est_duration"] for p in c], color="#6f817a", lw=1.5, ls="--", label="Duration only")
+    ax.plot(x, [p["est_convexity"] for p in c], color="#2f7d5b", lw=2, ls=":", label="Duration + convexity")
+    lo = min(p["clean"] for p in c)
+    hi = max(p["clean"] for p in c)
+    ax.set_ylim(lo - (hi - lo) * 0.08, hi + (hi - lo) * 0.08)
+    ax.axhline(100, color="#9aa8a2", lw=0.8)
+    f = result["figures"]
+    ax.plot([f["yield_pct"]], [f["clean"]], "o", mfc="white", mec="#c8312b", mew=2)
+    ax.set_xlabel("Yield to maturity (%)")
+    ax.set_ylabel("Clean price (% of par)")
+    ax.set_title(result["bond"]["name"])
+    ax.grid(alpha=0.3)
+    ax.legend(frameon=False)
+    if save:
+        fig.savefig(save, dpi=150, bbox_inches="tight")
+    if show:
+        plt.show()
+
+
+def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-
-    if args.command == "analyze":
-        bonds = load_bonds(Path(args.bonds))
-        if args.bond_name not in bonds:
-            parser.error(f"Bond '{args.bond_name}' not found in {args.bonds}")
-        bond = bonds[args.bond_name]
-        request = AnalysisRequest(
-            price=args.price,
-            purchase_date=_parse_date(args.purchase_date),
-            min_price=args.min_price,
-            max_price=args.max_price,
-            num_points=args.num_points,
-        )
-        result = analyze_bond(bond, request)
-        if result is None:
-            parser.error("Unable to compute analytics for the provided bond and inputs")
-        _print_result(bond, result)
-
-        if result.curve is not None and (args.plot or args.save_plot):
-            periods = compute_periods(bond.maturity_date, request.purchase_date, bond.coupon_frequency)
-            curve = plot_price_yield_curve(
-                bond.par_value,
-                bond.coupon_rate,
-                periods,
-                bond.coupon_frequency,
-                request.min_price,
-                request.max_price,
-                request.num_points,
-                show=args.plot,
-            )
-            if args.save_plot:
-                curve_plot = curve.plot(x="ytm", y="price", title=f"Price-Yield Curve: {bond.name}")
-                fig = curve_plot.get_figure()
-                fig.savefig(args.save_plot)
-        if result.curve is not None and (args.plot_derivative or args.save_derivative):
-            periods = compute_periods(bond.maturity_date, request.purchase_date, bond.coupon_frequency)
-            derivative = plot_price_yield_derivative(
-                bond.par_value,
-                bond.coupon_rate,
-                periods,
-                bond.coupon_frequency,
-                request.min_price,
-                request.max_price,
-                request.num_points,
-                show=args.plot_derivative,
-            )
-            if args.save_derivative:
-                derivative_plot = derivative.plot(
-                    x="ytm", y="price_derivative", title=f"Price-Yield Derivative: {bond.name}"
-                )
-                fig = derivative_plot.get_figure()
-                fig.savefig(args.save_derivative)
+    presets = load_presets(args.bonds)
+    if args.bond_name not in presets:
+        parser.error(f"Bond '{args.bond_name}' not found in {args.bonds}. Available: {', '.join(presets)}")
+    cfg = presets[args.bond_name]
+    try:
+        bond = bond_from_preset(args.bond_name, cfg)
+        settlement = parse_date(args.settlement or cfg["settlement"])
+        price = args.price if args.price is not None else float(cfg["clean_price"])
+        result = analyse(bond, settlement, price)
+    except (KeyError, ValueError) as exc:
+        parser.error(str(exc))
+    _print(result)
+    if args.plot or args.save_plot:
+        _plot(result, args.plot, args.save_plot)
     return 0
 
 

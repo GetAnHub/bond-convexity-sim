@@ -1,72 +1,68 @@
 # bond-convexity-sim
-A tool to view and analyze the convexity of a bond.
+
+See how a fixed-coupon bond's price responds to yield moves, and how far the duration and convexity estimates are from the true price.
+
+## Conventions
+
+- Par is always 100. Prices are in % of par.
+- You enter the **clean** (quoted) price. Accrued interest is ACT/ACT ICMA, and dirty = clean + accrued.
+- The coupon schedule runs backwards from maturity. Discounting uses the ICMA convention, with a fractional first period.
+- Modified duration, convexity and DV01 are closed-form and measured on the dirty price.
 
 ## Quick start
-1. Create and activate a virtual environment (optional but recommended):
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   ```
-2. Install the runtime dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-   * `pandas` for generating price–yield curve dataframes
-   * `matplotlib` for optional plotting
-   * `Flask` for the local web experience
-   * `PyYAML` for loading YAML bond definitions (JSON works out-of-the-box)
-3. Run analytics through the CLI (see example below). Use `pip install pytest` if you want to execute the test suite.
-
-## Web UI
-Launch a modern single-page experience to explore price–yield curves and their derivatives:
 
 ```bash
+pip install -r requirements.txt
 python app.py
 ```
 
-Then open http://localhost:5000/ in your browser. The interface lets you either:
-- Select a saved bond from `data/bonds.json` using a drop-down picklist, or
-- Manually fill in bond inputs (par value, coupon details, price, and date fields) and plot the resulting curves.
+Open http://localhost:5000. Pick a preset from `data/bonds.json` or type a bond. Every change recalculates at once. Drag the yield shock slider, or drag on any chart, to move yields. The red line and the entry line under the price chart show:
 
-Outputs include a summary of the computed bond details plus interactive charts for the price–yield curve and its first derivative.
+- the true clean price at the shocked yield,
+- the duration-only estimate (the tangent),
+- the duration + convexity estimate (second order),
+- the convexity gain (true price minus the tangent).
 
-## Contributing notes
-The project avoids committing binary artifacts (images, spreadsheets, notebooks) so the
-GitHub-style PR flow in this environment remains compatible. If you need to surface
-plot outputs or other visuals, prefer text-based formats (CSV/JSON for data, Markdown
-for screenshots with links to generated artifacts) or regenerate the assets locally
-instead of checking them into git.
+The shock scenarios table lists standard shocks from −300 to +300 bp. Select a row to apply it.
 
-## Sample bond definition
-The CLI loads bonds from a YAML or JSON mapping of bond names to attributes. A minimal
-YAML example lives at `tests/data/sample_bond.yaml`:
+## Presets
 
-```yaml
-EuroBondExample:
-  par_value: 1000            # Face value of the bond
-  coupon_rate: 4.5           # Annual coupon rate expressed in percent
-  coupon_frequency: 2        # Number of coupon payments per year
-  issue_date: "15/03/2020"   # DD/MM/YYYY
-  maturity_date: "15/03/2030"
+`data/bonds.json` maps a bond name to its terms:
+
+```json
+{
+  "Btp Tf 2,45% St33 Eur": {
+    "coupon_rate": 2.45,
+    "frequency": 2,
+    "maturity": "2033-09-01",
+    "settlement": "2026-01-01",
+    "clean_price": 95.04
+  }
+}
 ```
 
-You can point the CLI at this file and request analytics, a price–yield curve, and its first derivative:
+`frequency` is coupons per year: 1, 2, 4 or 12. Dates can be `YYYY-MM-DD` or `DD/MM/YYYY`.
+
+## Command line
 
 ```bash
-python -m bondcalc analyze EuroBondExample \
-  --bonds tests/data/sample_bond.yaml \
-  --price 980 \
-  --purchase-date 15/03/2025 \
-  --min-price 950 --max-price 1050 --num-points 50 --plot --plot-derivative
+python -m bondcalc analyze "Btp Tf 2,45% St33 Eur"
+python -m bondcalc analyze "Btp Tf 2,45% St33 Eur" --price 96.5 --settlement 2026-03-15 --plot
 ```
 
-The derivative plot is computed from the simulated curve points using finite differences,
-so you can visualize how sensitive price is to small changes in yield even without a
-closed-form expression.
+By default it reads `data/bonds.json`. Use `--bonds` to point at another JSON or YAML file, for example `tests/data/sample_bond.yaml`. `--plot` and `--save-plot` need matplotlib.
 
-If you prefer JSON inputs, supply a `bonds.json` file with the same structure and omit
-the YAML-specific dependency. For a quick sanity check of the codebase, run:
+## Tests
 
 ```bash
+pip install pytest
 pytest -q
 ```
+
+## Code map
+
+- `bondcalc/bond.py`: bond terms, coupon schedule, cash flows, accrued interest
+- `bondcalc/pricing.py`: price, yield solver, duration, convexity, DV01
+- `bondcalc/analysis.py`: the price-yield curve, estimates and scenarios used by the web page and the CLI
+- `app.py`: Flask app and `/api/analyze`
+- `templates/index.html`, `static/`: the page, with self-hosted fonts and hand-drawn SVG charts

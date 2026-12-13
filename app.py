@@ -2,213 +2,79 @@ from __future__ import annotations
 
 import json
 import math
-from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, Optional, Tuple
 
 from flask import Flask, jsonify, render_template, request
 
-from bondcalc.analytics import calculate_accrued_interest, compute_periods
-from bondcalc.plotting import (
-    calculate_convexity_curve,
-    calculate_modified_duration_curve,
-    calculate_price_yield_derivative,
-    generate_price_yield_curve,
-)
-from bondcalc.pricing import bond_price, calculate_ytm
+from bondcalc import Bond, analyse, parse_date
 
 app = Flask(__name__)
-
 
 DATA_PATH = Path(__file__).resolve().parent / "data" / "bonds.json"
 
 
-def load_bonds() -> Dict[str, Dict[str, Any]]:
+def load_presets() -> dict:
     if not DATA_PATH.exists():
         return {}
-    with DATA_PATH.open("r", encoding="utf-8") as handle:
-        return json.load(handle)
+    with DATA_PATH.open(encoding="utf-8") as fh:
+        return json.load(fh)
 
 
-def _parse_date(value: str) -> Optional[datetime.date]:
+class InputError(ValueError):
+    pass
+
+
+def _number(payload: dict, key: str, label: str, cast=float):
     try:
-        return datetime.strptime(value, "%d/%m/%Y").date()
-    except (ValueError, TypeError):
-        return None
-
-
-def _coerce_number(value: Any, cast=float) -> Optional[Any]:
-    try:
-        return cast(value)
+        value = cast(payload.get(key))
     except (TypeError, ValueError):
-        return None
+        raise InputError(f"{label} is missing or not a number.") from None
+    if isinstance(value, float) and not math.isfinite(value):
+        raise InputError(f"{label} must be a finite number.")
+    return value
 
 
-def _generate_yield_targets(ytm: float, max_points: int = 8) -> list[int]:
-    if ytm is None or not math.isfinite(ytm):
-        return []
-
-    targets = {0}
-    rounded_ytm = int(round(ytm))
-    is_integer_ytm = float(ytm).is_integer()
-    lower = math.floor(ytm)
-    upper = math.ceil(ytm)
-
-    while len(targets) < max_points:
-        if lower >= 0 and not (is_integer_ytm and lower == rounded_ytm):
-            targets.add(lower)
-        if len(targets) >= max_points:
-            break
-        if upper >= 0 and not (is_integer_ytm and upper == rounded_ytm):
-            targets.add(upper)
-        lower -= 1
-        upper += 1
-
-    return sorted(targets)[:max_points]
+def _date(payload: dict, key: str, label: str):
+    try:
+        return parse_date(payload.get(key) or "")
+    except ValueError:
+        raise InputError(f"{label} is missing or not a valid date.") from None
 
 
-def _build_price_change_profile(
-    par_value: float,
-    coupon_rate: float,
-    periods: int,
-    coupon_frequency: int,
-    current_price: float,
-    ytm: float,
-) -> Dict[str, list]:
-    if any(
-        [
-            par_value is None,
-            coupon_rate is None,
-            periods is None,
-            coupon_frequency is None,
-            current_price in (None, 0),
-            ytm is None,
-        ]
-    ):
-        return {"ytm": [], "price_change_pct": []}
+def build_analysis(payload: dict) -> dict:
+    coupon = _number(payload, "coupon_rate", "Coupon")
+    frequency = _number(payload, "frequency", "Frequency", int)
+    maturity = _date(payload, "maturity", "Maturity")
+    settlement = _date(payload, "settlement", "Settlement")
+    price = _number(payload, "clean_price", "Clean price")
 
-    yield_targets = _generate_yield_targets(ytm)
-    if not yield_targets:
-        return {"ytm": [], "price_change_pct": []}
+    if not 0 <= coupon <= 50:
+        raise InputError("Coupon must be between 0% and 50%.")
+    if not 0 < price <= 1000:
+        raise InputError("Clean price must be above 0 and at most 1000 (% of par).")
+    if settlement >= maturity:
+        raise InputError("Settlement must be before maturity.")
 
-    deltas = []
-    for target in yield_targets:
-        price_at_yield = bond_price(
-            par_value,
-            coupon_rate,
-            periods,
-            target / 100,
-            coupon_frequency,
-        )
-        if not math.isfinite(price_at_yield) or not math.isfinite(current_price):
-            deltas.append(math.nan)
-            continue
-        deltas.append(((price_at_yield - current_price) / current_price) * 100)
-
-    return {"ytm": yield_targets, "price_change_pct": deltas}
-
-
-def _build_analysis(payload: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-    par_value = _coerce_number(payload.get("par_value"))
-    coupon_rate = _coerce_number(payload.get("coupon_rate"))
-    coupon_frequency = _coerce_number(payload.get("coupon_frequency"), int)
-    price = _coerce_number(payload.get("price"))
-    min_price = _coerce_number(payload.get("min_price"))
-    max_price = _coerce_number(payload.get("max_price"))
-    num_points = _coerce_number(payload.get("num_points"), int) or 50
-
-    issue_date = _parse_date(payload.get("issue_date"))
-    maturity_date = _parse_date(payload.get("maturity_date"))
-    purchase_date = _parse_date(payload.get("purchase_date"))
-
-    if not all([
-        par_value is not None,
-        coupon_rate is not None,
-        coupon_frequency is not None,
-        issue_date,
-        maturity_date,
-        purchase_date,
-        price is not None,
-        min_price is not None,
-        max_price is not None,
-    ]):
-        return None, "Please provide valid numeric values and dates in DD/MM/YYYY format."
-
-    periods = compute_periods(maturity_date, purchase_date, coupon_frequency)
-    if periods <= 0:
-        return None, "The purchase date must be before the maturity date."
-
-    curve = generate_price_yield_curve(
-        par_value,
-        coupon_rate,
-        periods,
-        coupon_frequency,
-        min_price,
-        max_price,
-        num_points=num_points,
-    )
-    derivative = calculate_price_yield_derivative(curve)
-    modified_duration = calculate_modified_duration_curve(curve)
-    convexity = calculate_convexity_curve(curve)
-
-    accrued_interest = calculate_accrued_interest(
-        par_value,
-        coupon_rate,
-        payload.get("issue_date"),
-        payload.get("purchase_date"),
-        coupon_frequency,
-    )
-    ytm = calculate_ytm(price, par_value, coupon_rate, periods, coupon_frequency)
-    price_change = _build_price_change_profile(
-        par_value,
-        coupon_rate,
-        periods,
-        coupon_frequency,
-        price,
-        ytm,
-    )
-
-    summary = {
-        "par_value": par_value,
-        "coupon_rate": coupon_rate,
-        "coupon_frequency": coupon_frequency,
-        "issue_date": issue_date.strftime("%d/%m/%Y"),
-        "maturity_date": maturity_date.strftime("%d/%m/%Y"),
-        "purchase_date": purchase_date.strftime("%d/%m/%Y"),
-        "price": price,
-        "min_price": min_price,
-        "max_price": max_price,
-        "num_points": num_points,
-        "periods": periods,
-        "accrued_interest": accrued_interest,
-        "ytm": ytm,
-    }
-
-    response = {
-        "summary": summary,
-        "curve": curve.to_dict(orient="list"),
-        "derivative": derivative.to_dict(orient="list"),
-        "modified_duration": modified_duration.to_dict(orient="list"),
-        "convexity": convexity.to_dict(orient="list"),
-        "price_change": price_change,
-    }
-    return response, None
+    try:
+        bond = Bond(coupon, frequency, maturity, name=str(payload.get("name") or ""))
+        return analyse(bond, settlement, price)
+    except ValueError as exc:
+        raise InputError(str(exc)) from None
 
 
 @app.route("/")
 def index():
-    bonds = load_bonds()
-    return render_template("index.html", bonds=bonds)
+    return render_template("index.html", presets=load_presets())
 
 
 @app.route("/api/analyze", methods=["POST"])
 def analyze():
     payload = request.get_json(silent=True) or {}
-    data, error = _build_analysis(payload)
-    if error:
-        return jsonify({"error": error}), 400
-    return jsonify(data)
+    try:
+        return jsonify(build_analysis(payload))
+    except InputError as exc:
+        return jsonify({"error": str(exc)}), 400
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=False)
