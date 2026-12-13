@@ -1,40 +1,21 @@
-"""Core bond calculation package."""
+"""Bond pricing, yield and convexity analytics. Par is always 100."""
 
-from .models import Bond, AnalysisRequest, AnalysisResult
-from .pricing import bond_price, calculate_ytm
-from .analytics import (
-    calculate_accrued_interest,
-    calculate_modified_duration,
-    calculate_ytm_from_bond_data,
-    compute_periods,
-    generate_cash_flows,
-)
-from .plotting import (
-    calculate_convexity_curve,
-    calculate_modified_duration_curve,
-    calculate_price_yield_derivative,
-    calculate_ytm_range,
-    generate_price_yield_curve,
-    plot_price_yield_curve,
-    plot_price_yield_derivative,
-)
+from .analysis import analyse, price_at_yield
+from .bond import PAR, Bond, CashFlows, cash_flows, coupon_dates, parse_date
+from .pricing import Risk, clean_price, dirty_price, risk, solve_yield
 
 __all__ = [
+    "PAR",
     "Bond",
-    "AnalysisRequest",
-    "AnalysisResult",
-    "bond_price",
-    "calculate_ytm",
-    "calculate_accrued_interest",
-    "calculate_modified_duration",
-    "calculate_ytm_from_bond_data",
-    "compute_periods",
-    "generate_cash_flows",
-    "calculate_ytm_range",
-    "generate_price_yield_curve",
-    "plot_price_yield_curve",
-    "calculate_price_yield_derivative",
-    "calculate_modified_duration_curve",
-    "calculate_convexity_curve",
-    "plot_price_yield_derivative",
+    "CashFlows",
+    "Risk",
+    "analyse",
+    "cash_flows",
+    "clean_price",
+    "coupon_dates",
+    "dirty_price",
+    "parse_date",
+    "price_at_yield",
+    "risk",
+    "solve_yield",
 ]

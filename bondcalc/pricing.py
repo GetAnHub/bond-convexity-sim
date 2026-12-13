@@ -1,70 +1,111 @@
+"""Price, yield and closed-form risk measures for a set of cash flows.
+
+With v = 1 / (1 + y/f) and t_k the time of cash flow k in coupon periods:
+
+    dirty price  P     = sum CF_k v^t_k
+    dP/dy              = -1/f   * sum t_k CF_k v^(t_k + 1)
+    d2P/dy2            =  1/f^2 * sum t_k (t_k + 1) CF_k v^(t_k + 2)
+
+Duration and convexity are measured on the dirty price, in years:
+
+    modified duration  D = -(dP/dy) / P
+    convexity          C =  (d2P/dy2) / P
+    DV01                 = -(dP/dy) / 10_000   (price change per 1 bp, per 100 par)
+
+Accrued interest does not depend on the yield, so the clean price curve has the
+same slope and curvature as the dirty one.
+"""
+
 from __future__ import annotations
 
-import math
+from dataclasses import dataclass
+
+from .bond import CashFlows
 
 
-def _is_invalid(*values):
-    for value in values:
-        if value is None:
-            return True
-        try:
-            if math.isnan(float(value)):
-                return True
-        except (TypeError, ValueError):
-            continue
-    return False
+@dataclass(frozen=True)
+class Risk:
+    yield_pct: float
+    clean: float
+    dirty: float
+    accrued: float
+    macaulay: float
+    modified: float
+    convexity: float
+    dv01: float
 
 
-def bond_price(par_value: float, coupon_rate: float, periods: int, ytm: float, coupon_frequency: int = 2):
-    if _is_invalid(par_value, coupon_rate, periods, ytm) or periods <= 0:
-        return math.nan
-    try:
-        par_value = float(par_value)
-        coupon_rate = float(coupon_rate)
-        ytm = float(ytm)
-        coupon = (coupon_rate / 100) * par_value / coupon_frequency
-
-        # Handle the zero-yield edge case to avoid dividing by zero while
-        # preserving the limit price where discounting disappears.
-        if abs(ytm) < 1e-12:
-            return coupon * periods + par_value
-
-        discount_factor = 1 / (1 + ytm / coupon_frequency)
-        coupon_pv = coupon * (1 - discount_factor ** periods) / (ytm / coupon_frequency)
-        par_pv = par_value * discount_factor ** periods
-        return coupon_pv + par_pv
-    except (ValueError, TypeError):
-        return math.nan
+def _check_yield(cf: CashFlows, y: float) -> None:
+    if 1 + y / cf.frequency <= 0:
+        raise ValueError("Yield is too negative for this coupon frequency.")
 
 
-def _newton(func, guess: float, maxiter: int = 150, tol: float = 1e-8):
-    x = guess
-    for _ in range(maxiter):
-        fx = func(x)
-        h = 1e-5
-        derivative = (func(x + h) - fx) / h
-        if derivative == 0:
-            break
-        step = fx / derivative
-        x -= step
-        if abs(step) < tol:
-            return x
-    raise RuntimeError("Newton method did not converge")
+def dirty_price(cf: CashFlows, y: float) -> float:
+    """Dirty price per 100 par at annual yield y (decimal, e.g. 0.035)."""
+    _check_yield(cf, y)
+    v = 1.0 / (1.0 + y / cf.frequency)
+    return sum(a * v**t for t, a in zip(cf.times, cf.amounts))
 
 
-def calculate_ytm(price: float, par_value: float, coupon_rate: float, periods: int, coupon_frequency: int = 2):
-    if _is_invalid(price, par_value, coupon_rate, periods) or periods <= 0:
-        return math.nan
+def clean_price(cf: CashFlows, y: float) -> float:
+    return dirty_price(cf, y) - cf.accrued
 
-    price = float(price)
-    par_value = float(par_value)
-    coupon_rate = float(coupon_rate)
 
-    def bond_price_error(ytm_guess: float):
-        return bond_price(par_value, coupon_rate, periods, ytm_guess, coupon_frequency) - price
+def _derivatives(cf: CashFlows, y: float) -> tuple[float, float, float]:
+    _check_yield(cf, y)
+    f = cf.frequency
+    v = 1.0 / (1.0 + y / f)
+    price = first = second = 0.0
+    for t, a in zip(cf.times, cf.amounts):
+        pv = a * v**t
+        price += pv
+        first -= t * pv * v / f
+        second += t * (t + 1) * pv * v * v / (f * f)
+    return price, first, second
 
-    try:
-        ytm = _newton(bond_price_error, 0.05, maxiter=150)
-        return ytm * 100
-    except (ValueError, TypeError, RuntimeError):
-        return math.nan
+
+def risk(cf: CashFlows, y: float) -> Risk:
+    dirty, first, second = _derivatives(cf, y)
+    modified = -first / dirty
+    return Risk(
+        yield_pct=y * 100,
+        clean=dirty - cf.accrued,
+        dirty=dirty,
+        accrued=cf.accrued,
+        macaulay=modified * (1 + y / cf.frequency),
+        modified=modified,
+        convexity=second / dirty,
+        dv01=-first / 10_000,
+    )
+
+
+def solve_yield(cf: CashFlows, clean: float, tol: float = 1e-12) -> float:
+    """Annual yield (decimal) that reprices the bond to the given clean price."""
+    if clean <= 0:
+        raise ValueError("Clean price must be positive.")
+    target = clean + cf.accrued
+    # -25% to +1000% covers any real bond and keeps v**t finite on century bonds.
+    lo, hi = -0.25, 10.0
+
+    if dirty_price(cf, hi) > target:
+        raise ValueError("Price is too low to solve for a yield.")
+    if dirty_price(cf, lo) < target:
+        raise ValueError("Price is too high to solve for a yield.")
+
+    # Newton from a sensible start, kept inside the bracket; bisection when it strays.
+    y = 0.03
+    for _ in range(200):
+        price, first, _ = _derivatives(cf, y)
+        diff = price - target
+        if abs(diff) < tol:
+            return y
+        if diff > 0:
+            lo = y
+        else:
+            hi = y
+        step = diff / first if first else 0.0
+        candidate = y - step
+        y = candidate if lo < candidate < hi else (lo + hi) / 2
+        if hi - lo < tol:
+            return y
+    return y

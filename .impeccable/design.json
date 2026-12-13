@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:00:14+00:00",
+  "title": "Design System: Bond convexity",
+  "extensions": {
+    "colorMeta": {
+      "rail": {
+        "role": "primary",
+        "displayName": "Passbook Cover Green",
+        "canonical": "#1d4a39",
+        "oklch": "oklch(37.2% 0.058 165.8)",
+        "tonalRamp": [
+          "#040e09",
+          "#132a21",
+          "#264b3c",
+          "#3f6c59",
+          "#608e7a",
+          "#88af9e",
+          "#b5d1c4",
+          "#e3f3eb"
+        ]
+      },
+      "rail-deep": {
+        "role": "primary",
+        "displayName": "Cover Shadow Green",
+        "canonical": "#163b2d",
+        "oklch": "oklch(32.1% 0.050 165.9)",
+        "tonalRamp": [
+          "#050d09",
+          "#162a22",
+          "#2b493d",
+          "#456a5b",
+          "#668c7b",
+          "#8cae9f",
+          "#b8d0c5",
+          "#e5f2ec"
+        ]
+      },
+      "rail-line": {
+        "role": "primary",
+        "displayName": "Cover Rule",
+        "canonical": "#3d6b57",
+        "oklch": "oklch(48.8% 0.061 164.5)",
+        "tonalRamp": [
+          "#040e09",
+          "#122b20",
+          "#254b3b",
+          "#3e6c58",
+          "#5f8e79",
+          "#87b09d",
+          "#b4d1c3",
+          "#e3f3eb"
+        ]
+      },
+      "rail-ink": {
+        "role": "primary",
+        "displayName": "Cover Ink",
+        "canonical": "#eef4ef",
+        "oklch": "oklch(96.1% 0.009 150.7)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4340",
+          "#5e635f",
+          "#7f847f",
+          "#a2a6a2",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "rail-muted": {
+        "role": "primary",
+        "displayName": "Cover Muted",
+        "canonical": "#a9c4b6",
+        "oklch": "oklch(79.6% 0.035 163.0)",
+        "tonalRamp": [
+          "#070d0a",
+          "#1c2822",
+          "#33473d",
+          "#4f685b",
+          "#70897c",
+          "#95aba0",
+          "#becec5",
+          "#e8f1ec"
+        ]
+      },
+      "rail-focus": {
+        "role": "primary",
+        "displayName": "Mint Focus",
+        "canonical": "#9fe0c2",
+        "oklch": "oklch(85.5% 0.078 164.4)",
+        "tonalRamp": [
+          "#020f08",
+          "#092c1f",
+          "#174d38",
+          "#2f6f56",
+          "#529176",
+          "#7db39a",
+          "#aed3c1",
+          "#dff5ea"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Cool Page",
+        "canonical": "#f3f6f3",
+        "oklch": "oklch(97.0% 0.005 145.5)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242524",
+          "#414341",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c8cac8",
+          "#eeefee"
+        ]
+      },
+      "page-tint": {
+        "role": "neutral",
+        "displayName": "Page Tint",
+        "canonical": "#e8eee9",
+        "oklch": "oklch(94.3% 0.009 150.7)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4340",
+          "#5e635e",
+          "#7f847f",
+          "#a2a6a2",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "canonical": "#18223a",
+        "oklch": "oklch(25.6% 0.048 266.0)",
+        "tonalRamp": [
+          "#080b12",
+          "#1e2533",
+          "#384258",
+          "#54617d",
+          "#7582a0",
+          "#99a5c0",
+          "#c0c9dd",
+          "#e9effa"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Ledger Grey",
+        "canonical": "#56655f",
+        "oklch": "oklch(49.2% 0.021 169.4)",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2724",
+          "#394540",
+          "#56655f",
+          "#778780",
+          "#9ba9a3",
+          "#c2ccc8",
+          "#eaf0ee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#ccd6d0",
+        "oklch": "oklch(86.7% 0.014 159.9)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222624",
+          "#3d4440",
+          "#5b645f",
+          "#7c857f",
+          "#9fa7a2",
+          "#c5cbc7",
+          "#ecefed"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "#e0e7e2",
+        "oklch": "oklch(92.1% 0.010 155.1)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#232624",
+          "#3f4340",
+          "#5d635f",
+          "#7e8480",
+          "#a1a7a3",
+          "#c6cac7",
+          "#edefed"
+        ]
+      },
+      "price": {
+        "role": "tertiary",
+        "displayName": "Ledger Ink",
+        "canonical": "#22336b",
+        "oklch": "oklch(34.0% 0.100 268.1)",
+        "tonalRamp": [
+          "#060a19",
+          "#192342",
+          "#2e3f6f",
+          "#495e9a",
+          "#6980bf",
+          "#8ea3dc",
+          "#b8c9f1",
+          "#e5eeff"
+        ],
+        "note": "Blue-black ink, darker than the dataviz validator lightness band: accepted trade-off. Line style (solid/dashed/dotted) and the legend are the second cue."
+      },
+      "dur": {
+        "role": "tertiary",
+        "displayName": "Tangent Amber",
+        "canonical": "#bf6416",
+        "oklch": "oklch(59.9% 0.142 54.0)",
+        "tonalRamp": [
+          "#1a0400",
+          "#431500",
+          "#702900",
+          "#9c4400",
+          "#c2661a",
+          "#e08f57",
+          "#f6bb95",
+          "#ffe7d1"
+        ],
+        "usage": "Chart strokes, legend samples and estimate dots only; text uses the -ink variant."
+      },
+      "cvx": {
+        "role": "tertiary",
+        "displayName": "Second-Order Green",
+        "canonical": "#0f8a62",
+        "oklch": "oklch(56.2% 0.117 163.8)",
+        "tonalRamp": [
+          "#001007",
+          "#002f1b",
+          "#005233",
+          "#00754f",
+          "#28986f",
+          "#64b994",
+          "#9fd8bd",
+          "#d7f7e7"
+        ],
+        "usage": "Chart strokes, legend samples and estimate dots only; text uses the -ink variant."
+      },
+      "dur-ink": {
+        "role": "tertiary",
+        "displayName": "Tangent Amber Text",
+        "canonical": "#9a4a0c",
+        "oklch": "oklch(50.2% 0.126 50.8)",
+        "tonalRamp": [
+          "#190500",
+          "#401700",
+          "#6d2c00",
+          "#974707",
+          "#bd6934",
+          "#db9165",
+          "#f2bc9d",
+          "#ffe7d5"
+        ],
+        "usage": "Text only (entry figures, table gain cells); about 5.7:1 on page #f3f6f3."
+      },
+      "cvx-ink": {
+        "role": "tertiary",
+        "displayName": "Second-Order Green Text",
+        "canonical": "#0a6e4e",
+        "oklch": "oklch(47.8% 0.099 164.2)",
+        "tonalRamp": [
+          "#000f07",
+          "#002e1d",
+          "#005036",
+          "#137252",
+          "#409573",
+          "#70b697",
+          "#a6d6bf",
+          "#dbf6e9"
+        ],
+        "usage": "Text only (entry figures, table gain cells); about 5.7:1 on page #f3f6f3."
+      },
+      "stamp-row": {
+        "role": "secondary",
+        "displayName": "Stamp Row",
+        "canonical": "#efe7e6",
+        "oklch": "oklch(93.4% 0.009 26.0)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282424",
+          "#464040",
+          "#665f5f",
+          "#88807f",
+          "#aaa3a2",
+          "#ccc8c7",
+          "#f0eeed"
+        ],
+        "usage": "Solid background of the current scenario row, opaque under the sticky first column."
+      },
+      "stamp": {
+        "role": "secondary",
+        "displayName": "Stamp Red",
+        "canonical": "#c0233f",
+        "oklch": "oklch(52.7% 0.190 18.0)",
+        "tonalRamp": [
+          "#200003",
+          "#4f000e",
+          "#83001e",
+          "#b41035",
+          "#dc4255",
+          "#fa757e",
+          "#ffaaad",
+          "#ffdede"
+        ],
+        "reservedFor": "Shock line, shock tag, shocked point, shock band (as stamp-tint), current row (as stamp-row), today's ring, slider thumb, entry shock figure, current scenario row. Never a data series."
+      },
+      "stamp-tint": {
+        "role": "secondary",
+        "displayName": "Stamp Wash",
+        "canonical": "rgba(192, 35, 63, 0.07)",
+        "tonalRamp": [
+          "#200003",
+          "#4f000e",
+          "#83001e",
+          "#b41035",
+          "#dc4255",
+          "#fa757e",
+          "#ffaaad",
+          "#ffdede"
+        ],
+        "note": "Stamp Red at 7% alpha; ramp is the base hue."
+      },
+      "gain": {
+        "role": "tertiary",
+        "displayName": "Gain Wash",
+        "canonical": "rgba(15, 138, 98, 0.11)",
+        "tonalRamp": [
+          "#001007",
+          "#002f1b",
+          "#005233",
+          "#00754f",
+          "#28986f",
+          "#64b994",
+          "#9fd8bd",
+          "#d7f7e7"
+        ],
+        "note": "Second-Order Green at 11% alpha; ramp is the base hue."
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Bond name at the top of the sheet; balanced wrap."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product name on the rail."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text; tabular figures on globally."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Rail subtitle, panel units, legend labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Figure captions, field labels, table headers, entry captions, tooltip text."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The seven key figures in the figure strip."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Live bp value beside the shock slider."
+      },
+      "entry-figure": {
+        "displayName": "Entry figure",
+        "purpose": "Values in the entry line under the hero chart."
+      },
+      "input": {
+        "displayName": "Input",
+        "purpose": "Typed values in rail inputs."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Scenario table cells."
+      },
+      "tick": {
+        "displayName": "Tick",
+        "purpose": "Chart axis ticks; shock tag at 600."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tooltip-float",
+        "value": "0 4px 14px rgba(24, 34, 58, 0.1)",
+        "purpose": "Chart hover tooltip, the only floating layer."
+      },
+      {
+        "name": "thumb-lift",
+        "value": "0 1px 3px rgba(0, 0, 0, 0.35)",
+        "purpose": "Stamp-red shock slider thumb."
+      },
+      {
+        "name": "bar-lift",
+        "value": "0 -6px 18px rgba(24, 34, 58, 0.14)",
+        "purpose": "Fixed shock bar at the bottom of the screen below 980px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Thumb press scale and the entry-line press flash."
+      },
+      {
+        "name": "field-border",
+        "value": "150ms ease",
+        "purpose": "Rail input and select border on hover."
+      },
+      {
+        "name": "row-hover",
+        "value": "120ms ease",
+        "purpose": "Scenario row background on hover."
+      },
+      {
+        "name": "stale-fade",
+        "value": "opacity 0.45, 200ms ease",
+        "purpose": "Charts, figures, entry and table while a recalculation is pending."
+      },
+      {
+        "name": "entry-press",
+        "value": "420ms ease-out, stamp wash rgba(192, 35, 63, 0.12) to page",
+        "purpose": "Entry line flash when a scenario row applies a shock."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "figures-4up",
+        "value": "1240px"
+      },
+      {
+        "name": "rail-stacks",
+        "value": "980px",
+        "note": "Rail moves above the sheet; shock control becomes a fixed bottom bar; html scroll-padding-bottom 120px; sheet padding-bottom 130px."
+      },
+      {
+        "name": "single-column",
+        "value": "560px"
+      }
+    ],
+    "formatting": {
+      "minus": "U+2212",
+      "numbers": "en-GB grouping, tabular figures",
+      "dates": "1 Sep 2033",
+      "shock": "+100 bp",
+      "convexityGain": "clean minus duration-only estimate, in points of par, everywhere (chart fill, entry line, tooltip, table)"
+    },
+    "chart": {
+      "margins": {
+        "l": 50,
+        "r": 16,
+        "t": 14,
+        "b": 28
+      },
+      "heroHeight": "380px (320px under 980px)",
+      "pairHeight": "220px",
+      "series": [
+        {
+          "key": "price",
+          "stroke": "var(--price)",
+          "width": 2.25,
+          "dash": null
+        },
+        {
+          "key": "dur",
+          "stroke": "var(--dur)",
+          "width": 1.75,
+          "dash": "7 5"
+        },
+        {
+          "key": "cvx",
+          "stroke": "var(--cvx)",
+          "width": 2.25,
+          "dash": "1.5 4",
+          "linecap": "round"
+        }
+      ],
+      "markers": {
+        "ring": {
+          "r": 6,
+          "stroke": "var(--stamp)",
+          "strokeWidth": 2.5,
+          "fill": "var(--page)"
+        },
+        "shockPoint": {
+          "r": 5.5,
+          "fill": "var(--stamp)",
+          "halo": "var(--page) 2px"
+        },
+        "estimatePoint": {
+          "r": 4,
+          "fill": "var(--page)",
+          "stroke": "series ink, 2px"
+        },
+        "hoverDot": {
+          "r": 3.5,
+          "fill": "var(--ink)"
+        },
+        "shockLine": {
+          "stroke": "var(--stamp)",
+          "width": 1.5
+        },
+        "shockBand": {
+          "fill": "var(--stamp-tint)"
+        },
+        "parLine": {
+          "stroke": "var(--muted)",
+          "dash": "2 3",
+          "label": "par 100"
+        }
+      },
+      "validation": "Price ink #22336b is darker than the dataviz validator lightness band, accepted as the design ink; line style plus legend give the second cue. Stamp red is reserved for the shock marker and today's ring, never a data series."
+    }
+  },
+  "components": [
+    {
+      "name": "Rail Input",
+      "kind": "input",
+      "refersTo": "rail-input",
+      "description": "Sunk mono field on the green cover, with a unit suffix.",
+      "html": "<div class=\"ds-rail\"><label class=\"ds-field\"><span>Clean price</span><span class=\"ds-unit\"><input class=\"ds-rail-input\" value=\"95.04\" inputmode=\"decimal\"><i>% par</i></span></label></div>",
+      "css": ".ds-rail { background: var(--rail, #1d4a39); padding: 24px; } .ds-field { display: grid; gap: 5px; } .ds-field > span:first-child { color: var(--rail-muted, #a9c4b6); font: 500 0.75rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-unit { position: relative; display: block; } .ds-unit i { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--rail-muted, #a9c4b6); font: normal 0.75rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; pointer-events: none; } .ds-rail-input { width: 100%; height: 38px; padding: 0 52px 0 10px; border: 1px solid var(--rail-line, #3d6b57); border-radius: 6px; background: var(--rail-deep, #163b2d); color: var(--rail-ink, #eef4ef); font: 500 0.9375rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; caret-color: var(--rail-focus, #9fe0c2); transition: border-color 150ms ease; } .ds-rail-input:hover { border-color: #5a8a74; } .ds-rail-input:focus-visible { outline: 2px solid var(--rail-focus, #9fe0c2); outline-offset: 1px; border-color: transparent; } .ds-rail-input[aria-invalid=\"true\"] { border-color: #f08a9b; }"
+    },
+    {
+      "name": "Rail Select",
+      "kind": "input",
+      "refersTo": "rail-select",
+      "description": "Preset and frequency selects on the cover; grotesk, not mono.",
+      "html": "<div class=\"ds-rail\"><select class=\"ds-rail-select\"><option>Btp Tf 2,45% St33 Eur</option><option>Custom bond</option></select></div>",
+      "css": ".ds-rail { background: var(--rail, #1d4a39); padding: 24px; color-scheme: dark; } .ds-rail-select { width: 100%; height: 38px; padding: 0 28px 0 10px; border: 1px solid var(--rail-line, #3d6b57); border-radius: 6px; background: var(--rail-deep, #163b2d); color: var(--rail-ink, #eef4ef); font: 600 0.9375rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; transition: border-color 150ms ease; } .ds-rail-select:hover { border-color: #5a8a74; } .ds-rail-select:focus-visible { outline: 2px solid var(--rail-focus, #9fe0c2); outline-offset: 1px; border-color: transparent; }"
+    },
+    {
+      "name": "Shock Slider",
+      "kind": "custom",
+      "refersTo": "shock-thumb",
+      "description": "The stamp: one control that moves the shock across every chart.",
+      "html": "<div class=\"ds-rail\"><div class=\"ds-shock-head\"><label for=\"ds-shock\">Yield shock</label><output>+100 bp</output></div><input id=\"ds-shock\" class=\"ds-shock\" type=\"range\" min=\"-300\" max=\"300\" step=\"5\" value=\"100\"><div class=\"ds-shock-scale\"><span>&#8722;300</span><span>0</span><span>+300</span></div></div>",
+      "css": ".ds-rail { background: var(--rail, #1d4a39); color: var(--rail-ink, #eef4ef); padding: 24px; display: grid; gap: 8px; font-family: \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-shock-head { display: flex; align-items: baseline; justify-content: space-between; } .ds-shock-head label { font-weight: 600; font-size: 0.9375rem; } .ds-shock-head output { font: 600 1.375rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; letter-spacing: -0.02em; } .ds-shock { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; } .ds-shock::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent 50%, #ff8fa2 50%, #ff8fa2 66.67%, transparent 66.67%), linear-gradient(90deg, transparent calc(50% - 1px), var(--rail-muted, #a9c4b6) calc(50% - 1px), var(--rail-muted, #a9c4b6) calc(50% + 1px), transparent calc(50% + 1px)), var(--rail-line, #3d6b57); } .ds-shock::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, transparent 50%, #ff8fa2 50%, #ff8fa2 66.67%, transparent 66.67%), var(--rail-line, #3d6b57); } .ds-shock::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 3px solid var(--rail-ink, #eef4ef); border-radius: 50%; background: var(--stamp, #c0233f); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-shock::-moz-range-thumb { width: 14px; height: 14px; border: 3px solid var(--rail-ink, #eef4ef); border-radius: 50%; background: var(--stamp, #c0233f); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); } .ds-shock:active::-webkit-slider-thumb { transform: scale(1.15); } .ds-shock:focus-visible { outline: none; } .ds-shock:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--rail-focus, #9fe0c2); outline-offset: 2px; } .ds-shock-scale { display: flex; justify-content: space-between; margin-top: -4px; color: var(--rail-muted, #a9c4b6); font: 0.6875rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; }"
+    },
+    {
+      "name": "Figure Strip",
+      "kind": "custom",
+      "refersTo": "figure-cell",
+      "description": "One ruled strip of key figures closed by a 3px double rule: caption over mono figure, unit in small grotesk.",
+      "html": "<dl class=\"ds-figures\"><div><dt>Yield to maturity</dt><dd><b>3.184</b><i>%</i></dd></div><div><dt>Clean price</dt><dd><b>95.04</b></dd></div><div><dt>Modified duration</dt><dd><b>6.84</b><i>yrs</i></dd></div><div><dt>DV01</dt><dd><b>0.0656</b><i>per 100</i></dd></div></dl>",
+      "css": ".ds-figures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; background: var(--page, #f3f6f3); color: var(--ink, #18223a); border-top: 1.5px solid var(--ink, #18223a); border-bottom: 3px double var(--line, #ccd6d0); font-family: \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-figures > div { padding: 10px 14px 12px; border-left: 1px solid var(--line-soft, #e0e7e2); } .ds-figures > div:first-child { border-left: 0; padding-left: 0; } .ds-figures dt { color: var(--muted, #56655f); font-size: 0.75rem; font-weight: 500; white-space: nowrap; } .ds-figures dd { display: flex; align-items: baseline; gap: 4px; margin: 4px 0 0; white-space: nowrap; } .ds-figures b { font: 500 1.375rem/1.1 \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; letter-spacing: -0.03em; font-feature-settings: \"tnum\" 1; } .ds-figures i { color: var(--muted, #56655f); font: normal 0.75rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; }"
+    },
+    {
+      "name": "Entry Line",
+      "kind": "custom",
+      "refersTo": "entry-cell",
+      "description": "Passbook entry under the hero chart: shock in stamp red, estimates in their text inks, words in sans and figures in mono.",
+      "html": "<div class=\"ds-entry\"><div><span>Shock on 1 Jan 2026</span><b class=\"ds-stamp\">+100 bp</b><small>yield <em>4.184%</em></small></div><div><span>Clean price</span><b>88.73</b><small><em>&#8722;6.58%</em></small></div><div class=\"ds-k-dur\"><span>Duration only</span><b>88.48</b><small>off by <em>&#8722;0.25</em></small></div><div class=\"ds-k-cvx\"><span>Duration + convexity</span><b>88.73</b><small>off by <em>+0.01</em></small></div><div><span>Convexity gain</span><b>+0.25</b><small>pts of par</small></div></div>",
+      "css": ".ds-entry { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 0.9fr; border-top: 1px solid var(--line, #ccd6d0); border-bottom: 1px solid var(--line, #ccd6d0); background: var(--page, #f3f6f3); color: var(--ink, #18223a); font-family: \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; transition: background-color 120ms ease; } .ds-entry:hover { background: var(--page-tint, #e8eee9); } .ds-entry > div { padding: 9px 14px 10px; border-left: 1px solid var(--line-soft, #e0e7e2); } .ds-entry > div:first-child { border-left: 0; padding-left: 0; } .ds-entry span { display: block; color: var(--muted, #56655f); font-size: 0.75rem; } .ds-entry b { font: 500 1rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; letter-spacing: -0.02em; white-space: nowrap; } .ds-entry small { margin-left: 6px; color: var(--muted, #56655f); font: 0.75rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; white-space: nowrap; } .ds-entry small em { font: normal 0.75rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; } .ds-entry .ds-stamp { color: var(--stamp, #c0233f); } .ds-k-dur b { color: var(--dur-ink, #9a4a0c); } .ds-k-cvx b { color: var(--cvx-ink, #0a6e4e); }"
+    },
+    {
+      "name": "Scenario Table",
+      "kind": "custom",
+      "refersTo": "scenario-cell",
+      "description": "Ruled table of standard shocks; sticky first column; rows apply the shock; the current row is stamped in solid stamp-row.",
+      "html": "<table class=\"ds-scen\"><thead><tr><th>Shock</th><th>Clean price</th><th>Change</th><th>Convexity gain, pts</th></tr></thead><tbody><tr tabindex=\"0\"><td>&#8722;100 bp</td><td>101.96</td><td>+7.28%</td><td class=\"ds-gain\">+0.27</td></tr><tr tabindex=\"0\" aria-current=\"true\"><td>+100 bp</td><td>88.73</td><td>&#8722;6.58%</td><td class=\"ds-gain\">+0.25</td></tr></tbody></table>",
+      "css": ".ds-scen { width: 100%; border-collapse: collapse; font-size: 0.875rem; background: var(--page, #f3f6f3); color: var(--ink, #18223a); font-family: \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-scen th { padding: 8px 12px; border-top: 1.5px solid var(--ink, #18223a); border-bottom: 1px solid var(--line, #ccd6d0); color: var(--muted, #56655f); font-size: 0.75rem; font-weight: 500; text-align: right; white-space: nowrap; } .ds-scen td { padding: 8px 12px; border-bottom: 1px solid var(--line-soft, #e0e7e2); font-family: \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; text-align: right; white-space: nowrap; } .ds-scen th:first-child, .ds-scen td:first-child { position: sticky; left: 0; z-index: 1; padding-left: 0; background: var(--page, #f3f6f3); text-align: left; } .ds-scen tbody tr { cursor: pointer; transition: background-color 120ms ease; } .ds-scen tbody tr:hover td { background: var(--page-tint, #e8eee9); } .ds-scen tbody tr:focus-visible { outline: 2px solid var(--price, #22336b); outline-offset: -2px; } .ds-scen tr[aria-current=\"true\"] td { background: var(--stamp-row, #efe7e6); } .ds-scen tr[aria-current=\"true\"] td:first-child { color: var(--stamp, #c0233f); font-weight: 600; } .ds-scen .ds-gain { color: var(--cvx-ink, #0a6e4e); }"
+    },
+    {
+      "name": "Series Legend",
+      "kind": "chip",
+      "refersTo": "legend",
+      "description": "Line samples matching each chart stroke, width and dash exactly; never hue alone.",
+      "html": "<ul class=\"ds-legend\"><li><svg width=\"22\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" y1=\"4\" x2=\"22\" y2=\"4\" class=\"ds-s-price\"/></svg>Clean price</li><li><svg width=\"22\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" y1=\"4\" x2=\"22\" y2=\"4\" class=\"ds-s-dur\"/></svg>Duration only</li><li><svg width=\"22\" height=\"8\" aria-hidden=\"true\"><line x1=\"0\" y1=\"4\" x2=\"22\" y2=\"4\" class=\"ds-s-cvx\"/></svg>Duration + convexity</li><li><svg width=\"14\" height=\"10\" aria-hidden=\"true\"><rect width=\"14\" height=\"10\" class=\"ds-s-gain\"/></svg>Convexity gain</li></ul>",
+      "css": ".ds-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 12px 0; list-style: none; background: var(--page, #f3f6f3); color: var(--muted, #56655f); font: 0.8125rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-legend li { display: inline-flex; align-items: center; gap: 7px; transition: color 120ms ease; } .ds-legend li:hover { color: var(--ink, #18223a); } .ds-s-price { stroke: var(--price, #22336b); stroke-width: 2.25; } .ds-s-dur { stroke: var(--dur, #bf6416); stroke-width: 1.75; stroke-dasharray: 7 5; } .ds-s-cvx { stroke: var(--cvx, #0f8a62); stroke-width: 2.25; stroke-dasharray: 1.5 4; stroke-linecap: round; } .ds-s-gain { fill: var(--gain, rgba(15, 138, 98, 0.11)); stroke: rgba(15, 138, 98, 0.35); stroke-width: 1; }"
+    },
+    {
+      "name": "Chart Tooltip",
+      "kind": "card",
+      "refersTo": "tooltip",
+      "description": "The only floating layer: yield and bp head, then label and mono value per series.",
+      "html": "<div class=\"ds-tip-host\"><div class=\"ds-tip\"><div class=\"ds-tip-head\"><span>Yield 4.184%</span><b>+100 bp</b></div><div><span>Clean price</span><b>88.73</b></div><div><span>Duration only</span><b>88.48</b></div><div><span>Duration + convexity</span><b>88.73</b></div><div><span>Convexity gain</span><b>+0.25</b></div></div></div>",
+      "css": ".ds-tip-host { background: var(--page, #f3f6f3); padding: 16px; } .ds-tip { display: inline-block; min-width: 150px; padding: 7px 10px; border: 1px solid var(--line, #ccd6d0); border-radius: 6px; background: rgba(255, 255, 255, 0.96); box-shadow: 0 4px 14px rgba(24, 34, 58, 0.1); color: var(--ink, #18223a); font: 0.75rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; } .ds-tip div { display: flex; justify-content: space-between; gap: 14px; } .ds-tip span { color: var(--muted, #56655f); } .ds-tip b { font: 500 0.75rem \"JetBrains Mono\", \"Cascadia Mono\", Consolas, monospace; } .ds-tip .ds-tip-head { padding-bottom: 3px; margin-bottom: 3px; border-bottom: 1px solid var(--line-soft, #e0e7e2); }"
+    },
+    {
+      "name": "Form Error",
+      "kind": "custom",
+      "refersTo": "form-error",
+      "description": "Single error box under the rail fields; pink on the dark cover, never stamp red.",
+      "html": "<div class=\"ds-rail\"><p class=\"ds-form-error\" role=\"alert\">Clean price must be above zero.</p></div>",
+      "css": ".ds-rail { background: var(--rail, #1d4a39); padding: 24px; } .ds-form-error { margin: 0; padding: 8px 10px; border: 1px solid #f08a9b; border-radius: 6px; background: rgba(240, 138, 155, 0.12); color: #ffd9df; font: 0.8125rem \"Hanken Grotesk\", \"Segoe UI\", system-ui, sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Savings Passbook",
+    "overview": "The screen reads like a savings passbook: a deep green cover on the left holds the inputs, and a pale ruled page on the right holds printed entries. Every number is set in a mono face with tabular figures, as if typed into a ledger column, and every label is a plain grotesk. The page is ruled, not boxed. Figures sit in strips divided by hairlines, and the one heavy rule is the ink line that opens a strip or a table.\n\nOne control, the yield shock, stamps its effect across the whole page at once. A single red stamp ink marks the shock line, the shocked point, the band between today and the shock, and the ring around today's position. Nothing else on the page is red, so the eye always finds the shock and today without searching. The density is high and calm: one screen, no tabs, no cards, all charts on the same yield axis.\n\nThe confirmed anti-reference is the grey card-grid fintech dashboard with a blue accent and a chart per card.",
+    "keyCharacteristics": [
+      "Two-material layout: a dark green rail (the cover) and a cool grey-green page (the sheet).",
+      "Mono tabular numerals for every figure, grotesk for every label and unit.",
+      "Hairline rules and ruled strips instead of cards and shadows.",
+      "One reserved stamp red for the shock and for today, never for data.",
+      "Three chart inks, each with its own line pattern (solid, dashed, dotted), plus darker text versions of the two estimate colours.",
+      "One control remaps everything live; no submit step."
+    ],
+    "rules": [
+      {
+        "name": "The One Stamp Rule",
+        "body": "Stamp Red marks the shock and today's position, nothing else. It is never a data series, never a loss, never a warning on the page. If a new element is not the shock or today, it is not red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Inks Rule",
+        "body": "The chart series are Ledger Ink for the true price (solid), Tangent Amber for duration only (dashed) and Second-Order Green for duration plus convexity (dotted). Line style and the legend are the second cue, so no series depends on hue alone. The price ink is darker than the dataviz validator's lightness band. That is an accepted trade-off: it is the design's ink colour, and the pattern carries the distinction. A fourth series must pass the validator on the Cool Page surface before it ships.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stroke and Text Rule",
+        "body": "Tangent Amber and Second-Order Green are for strokes only. Text in those colours uses their darker text tokens (`dur-ink`, `cvx-ink`).",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gain Rule",
+        "body": "Convexity gain has one definition everywhere: the clean price minus the duration-only estimate, in points of par. The chart fill, the entry line, the tooltip and the table column all show this same number.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Red Loss Rule",
+        "body": "Negative price changes print in Blue-Black Ink, not red. Red belongs to the stamp; green in the table means convexity gain, not profit.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Figures Rule",
+        "body": "Every number is mono with tabular figures. Every word, including a unit beside a number, is grotesk. Units sit small (0.75rem) and muted after the figure, never in the same face. In mixed notes such as \"off by −0.25\" the words stay in the sans and only the figure switches to mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The True Minus Rule",
+        "body": "Negative values use the true minus sign (U+2212), signed changes always show + or −, numbers group in en-GB style, shocks read in bp (\"+100 bp\"), and dates in prose print as day, short month, year (\"1 Sep 2033\").",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Axis Rule",
+        "body": "Every yield chart uses the same x-range, margins and markers. A new chart that plots against yield joins this grid; it does not get its own axis.",
+        "section": "layout"
+      },
+      {
+        "name": "The Printed Page Rule",
+        "body": "Anything that rests on the page is printed onto it: ruled, not raised. Shadows are only for what floats over it: the tooltip, the draggable thumb and the fixed shock bar on narrow screens.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every number in JetBrains Mono with tabular figures and every label or unit in Hanken Grotesk.",
+      "Do open each strip or table with a 1.5px Blue-Black Ink rule and divide columns with Soft Rule hairlines.",
+      "Do keep Stamp Red for the shock line, shock point, shock band, today's ring and the current scenario.",
+      "Do use `dur-ink` and `cvx-ink` for text, and keep `dur` and `cvx` for chart strokes.",
+      "Do compute convexity gain as clean minus the duration-only estimate, in points of par, wherever it appears.",
+      "Do pair each chart series with its own line pattern (solid, dashed, dotted) as well as its ink.",
+      "Do put every new yield chart on the shared axis, margins and markers.",
+      "Do print negative changes in ink with a true minus sign.",
+      "Do honour reduced motion: all transitions and the entry flash switch off."
+    ],
+    "donts": [
+      "Don't build a grey card-grid dashboard with a blue accent and a chart per card.",
+      "Don't put a card, panel box or shadow under a resting surface; shadows belong only to the tooltip, the slider thumb and the fixed shock bar.",
+      "Don't use Stamp Red for a data series, a loss or a generic warning on the page.",
+      "Don't warm the page towards cream; it stays cool grey-green (#f3f6f3).",
+      "Don't add a chart series colour that has not passed the palette validator on the page surface.",
+      "Don't set text in the stroke colours `dur` or `cvx`; they are too light for text on the page.",
+      "Don't distinguish two series by hue alone."
+    ]
+  }
+}
